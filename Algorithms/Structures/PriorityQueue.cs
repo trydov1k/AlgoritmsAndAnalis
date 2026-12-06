@@ -5,7 +5,7 @@ public class PriorityQueue<TElement, TPriority>
 {
     private readonly BinaryHeap<Entry> _heap;
 
-    public PriorityQueue(int capacity = 0)
+    public PriorityQueue(int capacity = 10)
     {
         _heap = new BinaryHeap<Entry>(capacity);
     }
