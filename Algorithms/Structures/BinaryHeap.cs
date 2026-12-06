@@ -12,7 +12,7 @@ public class BinaryHeap<T>
         _pointer = 0;
     }
 
-    public int Count => _array.Length;
+    public int Count => _pointer;
 
     public void Insert(T value)
     {
