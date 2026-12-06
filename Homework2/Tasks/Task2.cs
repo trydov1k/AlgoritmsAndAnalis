@@ -22,7 +22,7 @@ public static class Task2
 
     public static decimal Solve(int[] capitals)
     {
-        var queue = new PriorityQueue<long, long>(capitals.Length);
+        var queue = new Algorithms.Structures.PriorityQueue<long, long>(capitals.Length);
 
         foreach (var capital in capitals)
             queue.Enqueue(capital, capital);

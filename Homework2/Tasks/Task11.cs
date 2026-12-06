@@ -26,7 +26,7 @@ public static class Task11
         // Номер данных → актуальная позиция следующего обращения.
         var cache = new HashTableChaining<long, int>(16);
 
-        var heap = new BinaryHeap(requests.Length);
+        var heap = new BinaryHeap<int>(requests.Length);
         var misses = 0;
 
         for (var i = 0; i < requests.Length; i++)
@@ -69,7 +69,7 @@ public static class Task11
 
     private static void Evict(
         HashTableChaining<long, int> cache,
-        BinaryHeap heap,
+        BinaryHeap<int> heap,
         long[] requests)
     {
         while (true)

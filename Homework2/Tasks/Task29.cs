@@ -46,9 +46,7 @@ public static class Task29
 
             while (i + z[i] < length &&
                    text[start + z[i]] == text[start + i + z[i]])
-            {
                 z[i]++;
-            }
 
             if (i + z[i] > right)
             {

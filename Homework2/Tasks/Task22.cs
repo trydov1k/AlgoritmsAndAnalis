@@ -53,78 +53,77 @@ public static class Task22
     }
 
     private static int Unpack(
-    string packed,
-    char[] buffer,
-    int limit,
-    Algorithms.Structures.Stack<(int Start, int Repeats)> stack,
-    char[]? expectedPrefix = null)
-{
-    var size = 0;
-    var stackSize = 0;
-
-    try
+        string packed,
+        char[] buffer,
+        int limit, Algorithms.Structures.Stack<(int Start, int Repeats)> stack,
+        char[]? expectedPrefix = null)
     {
-        for (var i = 0; i < packed.Length && size < limit; i++)
+        var size = 0;
+        var stackSize = 0;
+
+        try
         {
-            var symbol = packed[i];
-
-            if (symbol >= 'a' && symbol <= 'z')
+            for (var i = 0; i < packed.Length && size < limit; i++)
             {
-                if (expectedPrefix is not null &&
-                    expectedPrefix[size] != symbol)
-                    return size;
+                var symbol = packed[i];
 
-                buffer[size++] = symbol;
-            }
-            else if (symbol >= '1' && symbol <= '9')
-            {
-                stack.Push((size, symbol - '0'));
-                stackSize++;
-                i++; // Пропускаем '['.
-            }
-            else if (symbol == ']')
-            {
-                var (start, repeats) = stack.Pop();
-                stackSize--;
-
-                var blockLength = size - start;
-
-                for (var repeat = 1;
-                     repeat < repeats && size < limit;
-                     repeat++)
+                if (symbol >= 'a' && symbol <= 'z')
                 {
-                    var copyLength = Math.Min(blockLength, limit - size);
+                    if (expectedPrefix is not null &&
+                        expectedPrefix[size] != symbol)
+                        return size;
 
-                    if (expectedPrefix is null)
+                    buffer[size++] = symbol;
+                }
+                else if (symbol >= '1' && symbol <= '9')
+                {
+                    stack.Push((size, symbol - '0'));
+                    stackSize++;
+                    i++; // Пропускаем '['.
+                }
+                else if (symbol == ']')
+                {
+                    var (start, repeats) = stack.Pop();
+                    stackSize--;
+
+                    var blockLength = size - start;
+
+                    for (var repeat = 1;
+                         repeat < repeats && size < limit;
+                         repeat++)
                     {
-                        Array.Copy(buffer, start, buffer, size, copyLength);
-                        size += copyLength;
-                        continue;
-                    }
+                        var copyLength = Math.Min(blockLength, limit - size);
 
-                    for (var j = 0; j < copyLength; j++)
-                    {
-                        var nextSymbol = buffer[start + j];
+                        if (expectedPrefix is null)
+                        {
+                            Array.Copy(buffer, start, buffer, size, copyLength);
+                            size += copyLength;
+                            continue;
+                        }
 
-                        if (expectedPrefix[size] != nextSymbol)
-                            return size;
+                        for (var j = 0; j < copyLength; j++)
+                        {
+                            var nextSymbol = buffer[start + j];
 
-                        buffer[size++] = nextSymbol;
+                            if (expectedPrefix[size] != nextSymbol)
+                                return size;
+
+                            buffer[size++] = nextSymbol;
+                        }
                     }
                 }
             }
-        }
 
-        return size;
-    }
-    finally
-    {
-        // При досрочном выходе убираем незакрытые блоки.
-        while (stackSize > 0)
+            return size;
+        }
+        finally
         {
-            stack.Pop();
-            stackSize--;
+            // При досрочном выходе убираем незакрытые блоки.
+            while (stackSize > 0)
+            {
+                stack.Pop();
+                stackSize--;
+            }
         }
     }
-}
 }

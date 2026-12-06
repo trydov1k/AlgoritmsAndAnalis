@@ -13,15 +13,15 @@ public class Program
          *     / \
          *    C   D
          */
-        
+
         PrintBFS(directedGraph);
-        
+
         PrintDFS(directedGraph);
-            
+
         PrintAdjacencyMatrix(directedGraph);
 
         var undirectedGraph = CreateUndirectedGraph();
-        
+
         /*        A
          *       / \
          *      B - C
@@ -42,14 +42,14 @@ public class Program
         directedGraph.AddEdge("A", "E");
         directedGraph.AddEdge("B", "C");
         directedGraph.AddEdge("B", "D");
-        
+
         /*        A
          *       / \
          *      B   E
          *     / \
          *    C   D
          */
-        
+
         return directedGraph;
     }
 
@@ -58,18 +58,18 @@ public class Program
         var undirectedGraph = new Graph(false);
         undirectedGraph.AddNodesFromAToB('A', 'D');
         undirectedGraph.AddEdge("A", "B", 3);
-        undirectedGraph.AddEdge("A", "C", 1);
+        undirectedGraph.AddEdge("A", "C");
         undirectedGraph.AddEdge("B", "C", 2);
         undirectedGraph.AddEdge("B", "D", 4);
         undirectedGraph.AddEdge("C", "D", 6);
-        
+
         /*        A
          *       / \
          *      B - C
          *       \ /
          *        D
          */
-        
+
         return undirectedGraph;
     }
 
@@ -80,7 +80,7 @@ public class Program
         Console.WriteLine("BFS: " + string.Join(", ", bfs));
         Console.WriteLine();
     }
-    
+
     private static void PrintDFS(Graph graph)
     {
         var dfs = graph.DepthFirstSearch("A")
@@ -95,7 +95,8 @@ public class Program
         Console.WriteLine("  " + string.Join(' ', nodes.Select(n => n.Name)));
         for (var i = 0; i < matrix.GetLength(0); i++)
         {
-            var line = Enumerable.Range(0, matrix.GetLength(0)).Select(y => matrix[i, y]).Select(b => b ? 1 : 0).ToArray();
+            var line = Enumerable.Range(0, matrix.GetLength(0)).Select(y => matrix[i, y]).Select(b => b ? 1 : 0)
+                .ToArray();
             Console.WriteLine(nodes[i].Name + " " + string.Join(' ', line));
         }
 
@@ -108,7 +109,7 @@ public class Program
 
         foreach (var edge in tree.Edges)
             Console.WriteLine($"{edge.SourceNode.Name} — {edge.DestinationNode.Name}");
-        
+
         Console.WriteLine();
     }
 }

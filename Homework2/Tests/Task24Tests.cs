@@ -19,15 +19,11 @@ public class Task24Tests
         var power = 0;
 
         for (var i = 0; i <= data.Spell.Length - result.Length; i++)
-        {
             if (string.CompareOrdinal(
                     data.Spell, i,
                     result, 0,
                     result.Length) == 0)
-            {
                 power++;
-            }
-        }
 
         power.Should().Be(data.ExpectedPower);
     }

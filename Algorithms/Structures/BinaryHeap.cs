@@ -1,21 +1,24 @@
 ﻿namespace Algorithms.Structures;
 
-public class BinaryHeap
+public class BinaryHeap<T>
+    where T : IComparable<T>
 {
-    private int[] _array;
+    private T[] _array;
     private int _pointer;
 
     public BinaryHeap(int size)
     {
-        _array = new int[size];
+        _array = new T[size];
         _pointer = 0;
     }
 
-    public void Insert(int value)
+    public int Count => _array.Length;
+
+    public void Insert(T value)
     {
         if (_pointer >= _array.Length)
         {
-            var newArray = new int[_array.Length * 2];
+            var newArray = new T[_array.Length * 2];
             Array.Copy(_array, newArray, _array.Length);
             _array = newArray;
         }
@@ -25,7 +28,7 @@ public class BinaryHeap
         SiftUp(_pointer - 1);
     }
 
-    public int ExtractMin()
+    public T ExtractMin()
     {
         var min = _array[0];
         _pointer--;
@@ -34,12 +37,17 @@ public class BinaryHeap
         return min;
     }
 
+    public T PeekMin()
+    {
+        return _array[0];
+    }
+
     private void SiftUp(int index)
     {
         while (index > 0)
         {
             var parentIndex = (index - 1) / 2;
-            if (_array[parentIndex] <= _array[index])
+            if (_array[parentIndex].CompareTo(_array[index]) <= 0)
                 break;
             Swap(index, parentIndex);
             index = parentIndex;
@@ -53,9 +61,9 @@ public class BinaryHeap
             var leftChildrenIndex = 2 * index + 1;
             var rightChildrenIndex = 2 * index + 2;
             var smallestIndex = index;
-            if (leftChildrenIndex < _pointer && _array[leftChildrenIndex] < _array[smallestIndex])
+            if (leftChildrenIndex < _pointer && _array[leftChildrenIndex].CompareTo(_array[smallestIndex]) < 0)
                 smallestIndex = leftChildrenIndex;
-            if (rightChildrenIndex < _pointer && _array[rightChildrenIndex] < _array[smallestIndex])
+            if (rightChildrenIndex < _pointer && _array[rightChildrenIndex].CompareTo(_array[smallestIndex]) < 0)
                 smallestIndex = rightChildrenIndex;
             if (smallestIndex == index)
                 break;

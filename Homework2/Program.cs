@@ -17,7 +17,7 @@ internal class Program
         //     launchCount: 1,
         //     warmupCount: 1,
         //     iterationCount: 3));
-        
+
         BenchmarkRunner.Run<Task24Benchmark>(new MyConfig(
             timeUnit: TimeUnit.Nanosecond,
             sizeUnit: SizeUnit.B,
@@ -25,7 +25,7 @@ internal class Program
             launchCount: 1,
             warmupCount: 1,
             iterationCount: 3));
-        
+
         // BenchmarkRunner.Run<Task29Benchmark>(new MyConfig(
         //     timeUnit: TimeUnit.Microsecond,
         //     sizeUnit: SizeUnit.B,

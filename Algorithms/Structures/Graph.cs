@@ -26,15 +26,15 @@ public class Graph
     {
         if (!_nodes.TryGetValue(sourceNodeName, out var sourceNode))
             throw new ArgumentException($"Node {sourceNodeName} not found");
-        
+
         if (!_nodes.TryGetValue(destinationNodeName, out var destinationNode))
             throw new ArgumentException($"Node {destinationNodeName} not found");
-        
+
         sourceNode.Neighbours.Add(destinationNode);
-        
+
         if (!Directed)
             destinationNode.Neighbours.Add(sourceNode);
-        
+
         var result = new GraphEdge(sourceNode, destinationNode, weight);
         _edges.Add(result);
         return result;
@@ -44,10 +44,10 @@ public class Graph
     {
         if (!_nodes.TryGetValue(startNodeName, out var startNode))
             throw new ArgumentException($"Node {startNodeName} not found");
-        
+
         var queue = new Queue<GraphNode>();
         var visited = new HashSet<GraphNode>();
-        
+
         queue.Enqueue(startNode);
         visited.Add(startNode);
 
@@ -58,10 +58,8 @@ public class Graph
             yield return node;
 
             foreach (var neighbour in node.Neighbours)
-            {
-                if (visited.Add(neighbour))  // true, если еще не посещали, false, если уже посетили
+                if (visited.Add(neighbour)) // true, если еще не посещали, false, если уже посетили
                     queue.Enqueue(neighbour);
-            }
         }
     }
 
@@ -69,31 +67,29 @@ public class Graph
     {
         if (!_nodes.TryGetValue(startNodeName, out var startNode))
             throw new ArgumentException($"Node {startNodeName} not found");
-        
+
         var visited = new HashSet<GraphNode>();
         var stack = new Stack<GraphNode>();
-        
+
         stack.Push(startNode);
         visited.Add(startNode);
 
         while (stack.Count != 0)
         {
             var node = stack.Pop();
-            
+
             yield return node;
 
             foreach (var neighbour in node.Neighbours.GetReversed())
-            {
                 if (visited.Add(neighbour))
                     stack.Push(neighbour);
-            }
         }
     }
-    
+
     public (GraphNode[] Nodes, bool[,] Matrix) GetAdjacencyMatrix()
     {
         var nodes = _nodes.Values.ToArray();
-        var indices = new Dictionary<GraphNode, int>();  // Node: index
+        var indices = new Dictionary<GraphNode, int>(); // Node: index
 
         for (var i = 0; i < nodes.Length; i++)
             indices.Add(nodes[i], i);
@@ -114,7 +110,7 @@ public class Graph
         return (nodes, matrix);
     }
 
-    public Graph GetMinimumSpanningTree()  // используем алгоритм Прима
+    public Graph GetMinimumSpanningTree() // используем алгоритм Прима
     {
         if (Directed)
             throw new InvalidOperationException(
@@ -146,9 +142,7 @@ public class Graph
 
                 if (cheapestEdge is null ||
                     edge.Weight < cheapestEdge.Weight)
-                {
                     cheapestEdge = edge;
-                }
             }
 
             if (cheapestEdge is null)
@@ -208,9 +202,6 @@ public static class GraphExtensions
 
     public static void AddNodesFromAToB(this Graph graph, char a, char b)
     {
-        for (var i = (int)a; i <= (int)b; i++)
-        {
-            graph.AddNode(((char)i).ToString());
-        }
+        for (var i = (int)a; i <= b; i++) graph.AddNode(((char)i).ToString());
     }
 }
