@@ -18,7 +18,7 @@ public static class Task9
 
     public static string[] Solve(string[] commands)
     {
-        var phoneBook = new HashTableChaining<string, string>(commands.Length);
+        var phoneBook = new HashTableChaining<string, string>(Math.Max(16, commands.Length));
 
         var result = new List<string>();
 
