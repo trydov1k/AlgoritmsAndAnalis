@@ -18,6 +18,12 @@ public class HashTableChaining<TKey, TValue>
 
     public int Size { get; private set; }
 
+    public TValue this[TKey key]
+    {
+        get => Get(key);
+        set => Put(key, value);
+    }
+
     private int GetHash(TKey key)
     {
         ArgumentNullException.ThrowIfNull(key);
@@ -75,7 +81,7 @@ public class HashTableChaining<TKey, TValue>
         }
     }
 
-    public TValue Remove(TKey key)
+    public bool Remove(TKey key)
     {
         var index = GetHash(key);
         Node? previous = null;
@@ -89,14 +95,14 @@ public class HashTableChaining<TKey, TValue>
                 else
                     previous.Next = current.Next;
                 Size--;
-                return current.Value;
+                return true;
             }
 
             previous = current;
             current = current.Next;
         }
 
-        throw new KeyNotFoundException($"Key {key} not found");
+        return false;
     }
 
     public bool ContainsKey(TKey key)
@@ -123,6 +129,26 @@ public class HashTableChaining<TKey, TValue>
                 node = node.Next;
             }
         }
+    }
+
+    public bool TryGetValue(TKey key, out TValue? value)
+    {
+        if (ContainsKey(key))
+        {
+            value = Get(key);
+            return true;
+        }
+
+        value = default;
+        return false;
+    }
+
+    public bool TryAdd(TKey key, TValue value)
+    {
+        if (ContainsKey(key))
+            return false;
+        Put(key, value);
+        return true;
     }
 
     private sealed class Node(TKey key, TValue value, Node? next)

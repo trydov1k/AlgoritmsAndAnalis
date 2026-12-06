@@ -1,4 +1,6 @@
-﻿namespace Homework2.Tasks;
+﻿using Algorithms.Structures;
+
+namespace Homework2.Tasks;
 
 public static class Task9
 {
@@ -16,7 +18,7 @@ public static class Task9
 
     public static string[] Solve(string[] commands)
     {
-        var phoneBook = new Dictionary<string, string>();
+        var phoneBook = new HashTableChaining<string, string>(commands.Length);
 
         var result = new List<string>();
 

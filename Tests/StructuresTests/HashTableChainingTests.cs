@@ -102,9 +102,9 @@ public class HashTableChainingTests
         for (var i = 1; i <= 3; i++)
             table.Put(new CollisionKey(i), $"value-{i}");
 
-        var removedValue = table.Remove(new CollisionKey(removedId));
+        var isRemoved = table.Remove(new CollisionKey(removedId));
 
-        Assert.Equal($"value-{removedId}", removedValue);
+        Assert.True(isRemoved);
         Assert.Equal(2, table.Size);
         Assert.False(table.ContainsKey(new CollisionKey(removedId)));
         Assert.Throws<KeyNotFoundException>(() => table.Get(new CollisionKey(removedId)));
@@ -120,7 +120,7 @@ public class HashTableChainingTests
         var table = new HashTableChaining<int, string>(4);
         table.Put(1, "one");
 
-        Assert.Equal("one", table.Remove(1));
+        Assert.True(table.Remove(1));
         Assert.Equal(0, table.Size);
         Assert.False(table.ContainsKey(1));
         Assert.Throws<KeyNotFoundException>(() => table.Remove(1));
@@ -145,7 +145,7 @@ public class HashTableChainingTests
             Assert.Equal($"value-{i}", table.Get(i));
 
         for (var i = 0; i < 100; i += 2)
-            Assert.Equal($"value-{i}", table.Remove(i));
+            Assert.True(table.Remove(i));
 
         Assert.Equal(50, table.Size);
 
@@ -183,7 +183,7 @@ public class HashTableChainingTests
 
         Assert.Equal("value", table.Get(key));
         Assert.True(table.ContainsKey(key));
-        Assert.Equal("value", table.Remove(key));
+        Assert.True(table.Remove(key));
         Assert.Equal(0, table.Size);
     }
 
