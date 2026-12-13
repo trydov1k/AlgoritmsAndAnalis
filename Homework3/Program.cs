@@ -13,11 +13,11 @@ internal class Program
     {
         if (args.Contains("--solve"))
         {
-            Task8.Solve();
+            Task14.Solve();
             return;
         }
 
-        BenchmarkRunner.Run<Task8Benchmark>(new MyConfig(
+        BenchmarkRunner.Run<Task14Benchmark>(new MyConfig(
             timeUnit: TimeUnit.Millisecond,
             sizeUnit: SizeUnit.KB,
             hideMethods: true,
