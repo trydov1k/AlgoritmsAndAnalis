@@ -39,6 +39,9 @@ public static class Task3Cases
 
     public sealed record DanceCase(string Name, int Limit, int[] Points, int Expected)
     {
-        public override string ToString() => Name;
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

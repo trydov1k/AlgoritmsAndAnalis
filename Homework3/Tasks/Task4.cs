@@ -8,7 +8,7 @@ public static class Task4
     {
         var input = Console.In.ReadToEnd()
             .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        for (int i = 0; i < input.Length; i += 2)
+        for (var i = 0; i < input.Length; i += 2)
             Console.WriteLine(Solve(int.Parse(input[i]), int.Parse(input[i + 1])));
     }
 
@@ -17,14 +17,14 @@ public static class Task4
         if (m < 0 || n < 1 || m > n) return -1;
 
         var isPrime = Sieve((long)MaxStart + n - 1);
-        int count = 0;
+        var count = 0;
         for (long x = 2; x <= (long)n + 1; x++)
             if (isPrime[x])
                 count++;
 
         if (count == m) return 2;
 
-        for (int k = 3; k <= MaxStart; k++)
+        for (var k = 3; k <= MaxStart; k++)
         {
             if (isPrime[k - 1]) count--;
             if (isPrime[(long)k + n - 1]) count++;
@@ -40,11 +40,11 @@ public static class Task4
         for (long i = 2; i <= maximum; i++)
             isPrime[i] = true;
 
-        for (long p = 2; p * p <= maximum; p++)  // Идем до корня из maximum
+        for (long p = 2; p * p <= maximum; p++) // Идем до корня из maximum
         {
             if (!isPrime[p]) continue;
 
-            for (long i = p * p; i <= maximum; i += p)
+            for (var i = p * p; i <= maximum; i += p)
                 isPrime[i] = false;
         }
 

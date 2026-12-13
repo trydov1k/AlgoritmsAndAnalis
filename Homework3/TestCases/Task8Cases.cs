@@ -25,6 +25,9 @@ public static class Task8Cases
 
     public sealed record GameCase(string Name, (int A, int B)[] Columns, int Expected)
     {
-        public override string ToString() => Name;
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

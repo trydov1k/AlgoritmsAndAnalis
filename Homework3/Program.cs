@@ -1,6 +1,7 @@
 using Benchmark.Configs;
 using BenchmarkDotNet.Running;
 using Homework3.Benchmarks;
+using Homework3.Tasks;
 using Perfolizer.Horology;
 using Perfolizer.Metrology;
 
@@ -10,10 +11,9 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-
         if (args.Contains("--solve"))
         {
-            Tasks.Task8.Solve();
+            Task8.Solve();
             return;
         }
 
@@ -24,6 +24,5 @@ internal class Program
             launchCount: 1,
             warmupCount: 1,
             iterationCount: 3));
-
     }
 }

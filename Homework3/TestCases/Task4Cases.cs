@@ -23,6 +23,9 @@ public static class Task4Cases
 
     public sealed record PrimeCase(string Name, int M, int N, int Expected)
     {
-        public override string ToString() => Name;
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

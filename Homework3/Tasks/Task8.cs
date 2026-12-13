@@ -18,12 +18,12 @@ public static class Task8
 
     private static int ReadGame(TextReader input)
     {
-        int n = int.Parse(input.ReadLine()!);
+        var n = int.Parse(input.ReadLine()!);
         var columns = new (int A, int B)[n];
-        for (int i = 0; i < n; i++)
+        for (var i = 0; i < n; i++)
         {
             var line = input.ReadLine().AsSpan().Trim();
-            int space = line.IndexOf(' ');
+            var space = line.IndexOf(' ');
             columns[i] = (int.Parse(line[..space]), int.Parse(line[(space + 1)..]));
         }
 
@@ -33,8 +33,8 @@ public static class Task8
     public static int Solve((int A, int B)[] columns)
     {
         var sums = new int[columns.Length];
-        int result = 0;
-        for (int i = 0; i < columns.Length; i++)
+        var result = 0;
+        for (var i = 0; i < columns.Length; i++)
         {
             sums[i] = columns[i].A + columns[i].B;
             result -= columns[i].B;
@@ -42,7 +42,7 @@ public static class Task8
 
         // Каждый выбор первого игрока заменяет вклад -B на +A.
         var sorted = Sorters.CountingSort(sums, 6001);
-        for (int i = sorted.Length - 1; i >= 0; i -= 2)
+        for (var i = sorted.Length - 1; i >= 0; i -= 2)
             result += sorted[i];
 
         return result;
