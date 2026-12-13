@@ -19,10 +19,8 @@ public static class Task24
         var best = 0;
 
         for (var i = 1; i < counts.Length; i++)
-        {
             if (counts[i] > counts[best])
                 best = i;
-        }
 
         return ((char)('a' + best)).ToString();
     }
